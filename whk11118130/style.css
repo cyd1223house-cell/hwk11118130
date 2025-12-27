@@ -1,0 +1,199 @@
+/* --- 基礎重置與變數 --- */
+:root {
+    --primary-red: #e63946;
+    --primary-purple: #4b0082;
+    --solid-dark: #0a0a0a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* --- 需求 6 & 7: 背景與貫穿漸層 --- */
+.fixed-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('IMG_8281.jpg') no-repeat center center;
+    background-size: cover;
+    z-index: 1;
+    opacity: 0.45; /* 隱約看清楚 */
+}
+
+.global-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 紫到紅下滑半透明漸層 */
+    background: linear-gradient(180deg, rgba(75, 0, 130, 0.7) 0%, rgba(230, 57, 70, 0.7) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* --- 需求 8: 固定導覽列 --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-flex {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover { color: var(--primary-red); }
+
+/* --- Hero Section --- */
+.section { padding: 100px 0; }
+
+.hero { height: 100vh; display: flex; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
+.main-title { font-size: 4rem; line-height: 1.2; margin-bottom: 20px; }
+.sub-title { font-size: 1.8rem; color: #ffd1d1; margin-bottom: 30px; }
+
+.software-tags span {
+    border: 1px solid #fff;
+    padding: 5px 20px;
+    border-radius: 50px;
+    margin-right: 10px;
+    font-size: 0.9rem;
+}
+
+.btn-cta {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #fff;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 30px;
+}
+
+.hero-img-main { width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+
+/* --- 需求 10: 軟體 1/2/3/4 排列 --- */
+.software-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.software-item {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.software-icon {
+    font-size: 1.2rem;
+    font-weight: bold;
+    background: var(--primary-red);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.software-text h4 { margin-bottom: 10px; color: #ffd1d1; }
+.software-text p { font-size: 0.9rem; opacity: 0.8; }
+
+/* --- 作品區 --- */
+.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.project-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+.project-card img { width: 100%; height: 400px; object-fit: cover; }
+.card-body { padding: 30px; }
+
+/* --- 委託流程 --- */
+.title-center { text-align: center; font-size: 2.5rem; margin-bottom: 60px; }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.step {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    border-radius: 12px;
+    border-top: 4px solid var(--primary-red);
+}
+.step-num { font-size: 2.5rem; font-weight: 800; opacity: 0.2; margin-bottom: 10px; }
+
+/* --- 需求 9: 聯絡區塊實心深底 --- */
+.footer-solid {
+    position: relative;
+    z-index: 20;
+    background-color: var(--solid-dark);
+    padding: 80px 0;
+    border-top: 2px solid var(--primary-red);
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.contact-info h3 { font-size: 2rem; margin-bottom: 20px; }
+.business-info { text-align: right; opacity: 0.7; }
+.copy { margin-top: 30px; font-size: 0.8rem; }
+
+/* --- 響應式 --- */
+@media (max-width: 1024px) {
+    .software-grid, .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .hero-grid, .project-grid, .software-grid, .steps-grid { grid-template-columns: 1fr; }
+    .hero { height: auto; padding-top: 150px; }
+    .footer-grid { flex-direction: column; gap: 40px; text-align: center; }
+    .business-info { text-align: center; }
+}
